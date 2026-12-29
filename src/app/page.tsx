@@ -2,6 +2,7 @@ import Image from 'next/image'
 import DrakeWalker from '@/components/DrakeWalker'
 import JsonLd from '@/components/JsonLd'
 import SocialLinks from '@/components/SocialLinks'
+import Strings from '@/components/ui/Strings'
 import { CONTENT } from '@/constants/content'
 import { me, NAME, pageMetadata, ROLE, SITE, updated } from '@/lib/seo'
 import { withLinks } from '@/lib/withLinks'
@@ -80,6 +81,7 @@ export default function HomePage() {
         </div>
       </div>
       <DrakeWalker />
+      <Strings />
     </main>
   )
 }
