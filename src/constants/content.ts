@@ -20,7 +20,9 @@ export type Project = {
 
 // Main content
 export const CONTENT = {
-  headline: 'Turning IT \n into solutions',
+  name: 'Jakub Borowy',
+  role: 'Cloud, AI & Automation Engineer',
+  headline: 'Turning IT\ninto solutions',
   title: 'Jakub Borowy — IT Specialist / Cloud & Power Platform Developer',
   description: [
     'I design, automate, and secure IT systems across Microsoft 365, SharePoint, Power Platform, PowerShell automation, cloud infrastructure, and modern web development. [Explore my projects](/projects)',

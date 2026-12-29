@@ -37,6 +37,10 @@ const headers = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   headers: async () => [{ source: '/:path*', headers }],
+  // Links that were shared with the old site still ask for its picture.
+  redirects: async () => [
+    { source: '/og-image.png', destination: '/og/home.png', permanent: true },
+  ],
 }
 
 export default nextConfig
