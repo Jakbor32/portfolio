@@ -1,26 +1,14 @@
-interface SquaresProps {
-  borderColor?: string
-  squareSize?: number
-  className?: string
-}
+const lines = (angle: number) =>
+  `linear-gradient(${angle}deg, #888 1px, transparent 1px)`
 
-export function Squares({
-  borderColor = '#888',
-  squareSize = 40,
-  className,
-}: SquaresProps) {
-  const style: React.CSSProperties = {
-    backgroundImage: `
-      linear-gradient(${borderColor} 1px, transparent 1px),
-      linear-gradient(90deg, ${borderColor} 1px, transparent 1px)
-    `,
-    backgroundSize: `${squareSize}px ${squareSize}px`,
-    backgroundAttachment: 'fixed',
-  }
-
+export function Squares() {
   return (
-    <div className={`pointer-events-none relative h-full w-full ${className}`}>
-      <div className="mask-fade absolute inset-0" style={style} />
-    </div>
+    <div
+      className="mask-fade h-full w-full"
+      style={{
+        backgroundImage: `${lines(180)}, ${lines(90)}`,
+        backgroundSize: '40px 40px',
+      }}
+    />
   )
 }

@@ -1,77 +1,66 @@
-@import "tailwindcss";
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
- /* Disable all animations and transitions for users who prefer reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}
-@theme {
-  --color-bg-light: #D3C6B6;
-  --color-bg-dark: #030303;
-  --color-surface-light: #76ABAE;
-  --color-surface-dark: #31363F;
-  --color-accent-light: #31363F;
-  --color-accent-dark: #76ABAE;
-  --color-text-light: #222831;
-  --color-text-dark: #EEEEEE;
+@import 'tailwindcss';
+/* Paper is always light. */
+@custom-variant dark {
+  @media not print {
+    &:where([data-theme='dark'], [data-theme='dark'] *) {
+      @slot;
+    }
+  }
 }
 
-/* Utilities */
+:root {
+  color-scheme: light;
+  --bg: #d3c6b6;
+  --ink: #222831;
+  --soft: #454a53;
+  --link: #87390c;
+}
+
+@media not print {
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #030303;
+    --ink: #eeeeee;
+    --soft: #a3aab5;
+    --link: #c2570f;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-link: var(--link);
+}
+
+@layer base {
+  html {
+    scrollbar-color: #b00020 transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+  }
+
+  h1 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
 @layer utilities {
   .mask-fade {
-    -webkit-mask-image: radial-gradient(
-      circle at 130% 140%, 
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0) 55%,
-      rgba(0, 0, 0, 0) 100%
-    );
-    -webkit-mask-repeat: no-repeat;
-    -webkit-mask-size: cover;
-    mask-image: radial-gradient(
-      circle at 130% 140%,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 0) 55%,
-      rgba(0, 0, 0, 0) 100%
-    );
-    mask-repeat: no-repeat;
-    mask-size: cover;
+    mask-image: radial-gradient(circle at 130% 140%, #000 0%, transparent 55%);
   }
-}
-
-/* Animations */
-@keyframes fadeInBlur {
-  0% {
-    opacity: 0;
-    filter: blur(8px);
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-}
-
-.animate-fadeInBlur {
-  animation: fadeInBlur .9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-/* Global dark red scrollbar */
-::-webkit-scrollbar-thumb {
-  background-color: #b00020; 
-}
-
-::-webkit-scrollbar-track {
-  background-color: #111; 
-}
-
-* {
-  scrollbar-color: #b00020 #111;
 }
 
 /* Borka.exe drake: walks along the bottom edge of the home page.
    It fades in 2 s after the first paint so it never competes with the
-   main content. With reduced motion the global rule above stops every
-   animation and the drake simply stands in the corner. */
+   main content. With reduced motion it simply stands in the corner. */
 .drake-walker {
   position: fixed;
   left: 0;
@@ -160,12 +149,25 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
   .drake-walker {
     left: 16px;
   }
 }
 
 @media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
   .drake-walker {
     display: none;
   }

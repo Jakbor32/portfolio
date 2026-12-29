@@ -162,7 +162,8 @@ const FuzzyText = React.forwardRef<HTMLCanvasElement, FuzzyTextProps>(
               1
             )
           }
-          animationFrameId = window.requestAnimationFrame(run)
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+            animationFrameId = window.requestAnimationFrame(run)
         }
 
         run()
