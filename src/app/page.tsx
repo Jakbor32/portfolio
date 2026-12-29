@@ -1,6 +1,6 @@
+import Image from 'next/image'
 import DrakeWalker from '@/components/DrakeWalker'
 import JsonLd from '@/components/JsonLd'
-import Signature from '@/components/Signature'
 import SocialLinks from '@/components/SocialLinks'
 import { CONTENT } from '@/constants/content'
 import { me, NAME, pageMetadata, ROLE, SITE, updated } from '@/lib/seo'
@@ -66,7 +66,16 @@ export default function HomePage() {
           <p className={`${handFont.className} text-soft text-xl md:text-2xl`}>
             {follow}
           </p>
-          <Signature />
+          {/* It draws itself, so it is an SVG file and not a part of the page. */}
+          <Image
+            src="/signature.svg"
+            alt=""
+            width={246}
+            height={111}
+            unoptimized
+            loading="eager"
+            className="ml-6 dark:invert"
+          />
           <SocialLinks socials={socials} location={location} />
         </div>
       </div>
