@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import BuiltWith from '@/components/BuiltWith'
 import JsonLd from '@/components/JsonLd'
 import ProjectLink from '@/components/ProjectLink'
 import Story from '@/components/Story'
@@ -123,7 +124,7 @@ export default async function ProjectPage({ params }: Props) {
           >
             - Built with
           </h2>
-          <p className="text-soft mt-4">{p.stack.join(', ')}</p>
+          <BuiltWith names={p.stack} />
         </div>
 
         <footer className="mt-16">
