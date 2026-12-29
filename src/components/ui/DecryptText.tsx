@@ -4,11 +4,8 @@ import { useDecryptText } from '@/hooks/useDecryptText'
 
 type DecryptTextProps = {
   text: string
-  speed?: number
-  delay?: number
+  delay: number
   className?: string
-  overlay?: boolean
-  maskPattern?: string
   maskLength?: number
 }
 
@@ -38,7 +35,6 @@ function getTextPhase(progress: number) {
 function getExtraMaskPhase(progress: number) {
   const p = clamp01(progress)
 
-
   if (p <= 0.82) return 0
 
   if (p <= 0.94) {
@@ -62,17 +58,14 @@ function getExtraMaskPhase(progress: number) {
 
 export default function DecryptText({
   text,
-  speed = 20,
-  delay = 1500,
-  className,
-  overlay = false,
-  maskPattern = 'X',
+  delay,
+  className = '',
   maskLength,
 }: DecryptTextProps) {
   const { progress, isDone, fullMask } = useDecryptText(text, {
-    speed,
+    speed: 28,
     delay,
-    maskPattern,
+    maskPattern: '01',
     maskLength,
   })
 
@@ -80,10 +73,6 @@ export default function DecryptText({
   const extraMaskPhase = getExtraMaskPhase(progress)
 
   const visuallyDone = isDone || progress >= 0.99995
-
-  if (!overlay) {
-    return <span className={className}>{visuallyDone ? text : fullMask}</span>
-  }
 
   const coreMask = fullMask.slice(0, text.length)
   const extraMask = fullMask.slice(text.length)
@@ -94,7 +83,7 @@ export default function DecryptText({
 
   return (
     <span
-      className={`inline-grid overflow-hidden align-top whitespace-pre ${className ?? ''}`}
+      className={`inline-grid overflow-hidden align-top whitespace-pre ${className}`}
     >
       <span
         className="invisible whitespace-pre [grid-area:1/1]"
@@ -106,7 +95,7 @@ export default function DecryptText({
       <span className="whitespace-pre [grid-area:1/1]">
         <span className="inline-block overflow-hidden align-top">
           <span
-            className="inline-block whitespace-pre"
+            className="inline-block whitespace-pre noscript:[clip-path:none]!"
             style={{
               clipPath: `inset(0 ${textInsetRight} 0 0)`,
               willChange: 'clip-path',
@@ -118,7 +107,10 @@ export default function DecryptText({
       </span>
 
       {!visuallyDone && (
-        <span aria-hidden="true" className="whitespace-pre [grid-area:1/1]">
+        <span
+          aria-hidden="true"
+          className="whitespace-pre [grid-area:1/1] noscript:hidden"
+        >
           <span className="inline-block overflow-hidden align-top">
             <span
               className="inline-block whitespace-pre"

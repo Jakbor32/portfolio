@@ -1,15 +1,11 @@
-import { CONTENT } from '@/constants/content'
-import { headlineFont, socialFont, followFont } from '@/styles/fonts'
-
-import Headline from '@/components/Headline'
-import Title from '@/components/Title'
-import Paragraph from '@/components/ui/Paragraph'
-import Follow from '@/components/Follow'
-import Signature from '@/components/Signature'
-import SocialLinks from '@/components/SocialLinks'
 import DrakeWalker from '@/components/DrakeWalker'
 import JsonLd from '@/components/JsonLd'
-import { me, NAME, pageMetadata, SITE, updated } from '@/lib/seo'
+import Signature from '@/components/Signature'
+import SocialLinks from '@/components/SocialLinks'
+import { CONTENT } from '@/constants/content'
+import { me, NAME, pageMetadata, ROLE, SITE, updated } from '@/lib/seo'
+import { withLinks } from '@/lib/withLinks'
+import { handFont, headlineFont, socialFont } from '@/styles/fonts'
 
 export const metadata = pageMetadata({
   description:
@@ -18,10 +14,10 @@ export const metadata = pageMetadata({
 })
 
 export default function HomePage() {
-  const { headline, title, description, follow, socials, location } = CONTENT
+  const { headline, intro, follow, socials, location } = CONTENT
 
   return (
-    <main className="flex min-h-screen flex-col items-start justify-start px-4 py-10">
+    <main className="relative min-h-svh overflow-x-clip">
       <JsonLd
         graph={[
           {
@@ -44,31 +40,35 @@ export default function HomePage() {
         ]}
       />
 
-      <div className="animate-fadeInBlur container mx-auto text-left">
-        <header className="flex flex-col">
-          <Title
-            title={title}
-            font={socialFont.className}
-            className="order-2"
-          />
-          <Headline
-            headline={headline}
-            font={headlineFont.className}
-            className="order-1"
-          />
-        </header>
+      <div className="mx-auto grid min-h-svh max-w-2xl grid-cols-1 content-center gap-8 px-4 pt-14 pb-16 sm:pb-24 lg:max-w-6xl">
+        <div>
+          <header className="flex flex-col">
+            <h1
+              className={`${socialFont.className} text-soft order-2 sm:text-lg`}
+            >
+              {NAME} <span className="max-sm:hidden">- </span>
+              <span className="max-sm:block">{ROLE}</span>
+            </h1>
+            <p
+              className={`${headlineFont.className} order-1 mb-6 text-5xl leading-tight tracking-tight whitespace-pre-line md:text-6xl md:leading-tight`}
+            >
+              {headline}
+            </p>
+          </header>
+          {intro.map((text) => (
+            <p key={text} className="text-soft mt-4 max-w-2xl md:text-lg">
+              {withLinks(text)}
+            </p>
+          ))}
+        </div>
 
-        {description.map((para) => (
-          <Paragraph key={para}>{para}</Paragraph>
-        ))}
-
-        <Follow follow={follow} font={followFont.className} />
-        <Signature />
-        <SocialLinks
-          socials={socials}
-          location={location}
-          className={socialFont.className}
-        />
+        <div>
+          <p className={`${handFont.className} text-soft text-xl md:text-2xl`}>
+            {follow}
+          </p>
+          <Signature />
+          <SocialLinks socials={socials} location={location} />
+        </div>
       </div>
       <DrakeWalker />
     </main>
