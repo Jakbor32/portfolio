@@ -1,16 +1,9 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next'
+import { SITE, updated as last } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    {
-      url: 'https://jakubborowy.com/',
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: 'https://jakubborowy.com/projects',
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+    { url: `${SITE}/`, lastModified: last },
+    { url: `${SITE}/projects`, lastModified: last },
   ]
 }

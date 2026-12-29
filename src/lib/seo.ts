@@ -1,65 +1,73 @@
 import type { Metadata } from 'next'
+import { CONTENT } from '@/constants/content'
+import { projects } from '@/constants/projects'
 
-const baseUrl = 'https://jakubborowy.com'
+export const SITE = 'https://jakubborowy.com'
+export const { name: NAME, role: ROLE } = CONTENT
+/** The day the texts last changed, not the day of the build. */
+export const updated = projects
+  .map((p) => p.updated)
+  .sort()
+  .at(-1)
 
-export const defaultMetadata: Metadata = {
-  title: 'Jakub Borowy | IT Specialist, Cloud & Power Platform Developer',
-  description: 'Portfolio of Jakub Borowy — IT Specialist focused on Microsoft 365, SharePoint, Power Platform, PowerShell automation, cloud infrastructure, and modern web development.',
-  authors: [{ name: 'Jakub Borowy' }],
-  metadataBase: new URL(baseUrl),
-  alternates: {
-    canonical: baseUrl,
-  },
-  openGraph: {
-    type: 'website',
-    url: baseUrl,
-    title: 'Jakub Borowy | IT Specialist, Cloud & Power Platform Developer',
-    description: 'Portfolio of Jakub Borowy — IT Specialist focused on Microsoft 365, SharePoint, Power Platform, PowerShell automation, cloud infrastructure, and modern web development.',
-    siteName: 'Jakub Borowy Portfolio',
-    images: [
-      {
-        url: `${baseUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: 'Jakub Borowy Portfolio Open Graph Image',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Jakub Borowy | IT Specialist, Cloud & Power Platform Developer',
-    description: 'Portfolio of Jakub Borowy — IT Specialist focused on Microsoft 365, SharePoint, Power Platform, PowerShell automation, cloud infrastructure, and modern web development.',
-    images: [`${baseUrl}/og-image.png`],
-  },
-  icons: {
-    icon: `${baseUrl}/favicon.ico`,
-    apple: `${baseUrl}/apple-touch-icon.png`,
-  },
-  manifest: '/site.webmanifest',
+type Page = {
+  /** Without the name, which is added at the end. */
+  title?: string
+  description: string
+  /** '/' or a path without a slash at the end, exactly as people open it. */
+  path: string
+  /** The picture people see when the link is shared, 1200 x 630. */
+  picture?: string
+  type?: 'website' | 'article'
 }
 
-export const jsonLdPerson = {
-  '@context': 'https://schema.org',
+/** Every page has its own title, address and share picture. */
+export function pageMetadata({
+  title,
+  description,
+  path,
+  picture = '/og/home.png',
+  type = 'website',
+}: Page): Metadata {
+  const full = title ? `${title} | ${NAME}` : `${NAME} | ${ROLE}`
+  const images = [{ url: picture, width: 1200, height: 630, alt: full }]
+  return {
+    title: full,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type,
+      url: path,
+      title: full,
+      description,
+      siteName: NAME,
+      locale: 'en_GB',
+      images,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: full,
+      description,
+      images,
+    },
+  }
+}
+
+export const me = {
   '@type': 'Person',
-  name: 'Jakub Borowy',
-  jobTitle: 'IT Specialist / Cloud & Power Platform Developer',
-  url: baseUrl,
+  '@id': `${SITE}/#me`,
+  name: NAME,
+  jobTitle: ROLE,
+  // The first sentence of the home page, without the link after it.
+  description: CONTENT.intro[0].split(' [')[0],
+  url: `${SITE}/`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Warsaw',
+    addressCountry: 'PL',
+  },
   sameAs: [
-    'https://github.com/jakbor32',
+    'https://github.com/Jakbor32',
     'https://www.linkedin.com/in/jakubborowy/',
-  ],
-  knowsAbout: [
-    "Microsoft 365",
-    "Azure",
-    "Power Platform",
-    "PowerShell",
-    "Intune",
-    "SharePoint",
-    "React",
-    "FortiGate",
-    "Cloud Computing",
-    "Process Automation",
-    "Low-Code Development",
-    "Web Development",
   ],
 }

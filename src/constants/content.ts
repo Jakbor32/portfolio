@@ -28,6 +28,11 @@ export const CONTENT = {
     'I design, automate, and secure IT systems across Microsoft 365, SharePoint, Power Platform, PowerShell automation, cloud infrastructure, and modern web development. [Explore my projects](/projects)',
     'Known for bridging IT operations with development: creating tools that solve business needs while keeping environments secure and reliable. Always exploring cloud, scripting, and modern web tech.',
   ],
+  /** [words](address) is a link. */
+  intro: [
+    'I automate work in Microsoft 365, SharePoint and Power Platform, and I build web apps and AI tools in Azure and on Linux servers. [Explore my projects](/projects)',
+    'I look after systems and write code for them, so I like tools that are simple, safe and need no manual. I pay close attention to vulnerabilities, both in my own code and in the libraries it uses. After hours I climb and swim.',
+  ],
   follow: '— Follow my work online',
   location: 'Warsaw, Poland',
   socials: [

@@ -1,18 +1,18 @@
-import type { Metadata } from 'next'
 import { projects } from '@/constants/content'
 import ProjectCard from '@/components/ui/ProjectCard'
 import Link from 'next/link'
+import { pageMetadata } from '@/lib/seo'
 import { headlineFont } from '@/styles/fonts'
 
-export const metadata: Metadata = {
-  title:
-    'Projects | SharePoint, SPFx, Power Platform, Cloud Automation | Jakub Borowy',
-  description:
-    'Selected projects by Jakub Borowy across SharePoint Online, SPFx, Microsoft Graph, Power Platform, PowerShell automation, cloud infrastructure, and modern web development.',
-  alternates: {
-    canonical: '/projects',
-  },
-}
+const description =
+  'Projects by Jakub Borowy for Microsoft 365, SharePoint, Power Automate, Azure and local AI. Each one has a use case and drawings of how it works.'
+
+export const metadata = pageMetadata({
+  title: 'Projects: Microsoft 365, Power Automate, AI',
+  description,
+  path: '/projects',
+  picture: '/og/projects.png',
+})
 
 export default function ProjectsPage() {
   return (
