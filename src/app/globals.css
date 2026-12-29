@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+/* The script is not here (yet). Wire.tsx says when it is. */
+@custom-variant late (html:not([data-alive]) &);
 /* Paper is always light. */
 @custom-variant dark {
   @media not print {
@@ -52,9 +54,32 @@
   }
 }
 
+@layer components {
+  .button {
+    display: inline-block;
+    padding: 0.625rem 1rem;
+    border-radius: 0.375rem;
+    background: #76abae;
+    color: #222831;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .button:hover {
+    filter: brightness(1.1);
+  }
+}
+
 @layer utilities {
   .mask-fade {
     mask-image: radial-gradient(circle at 130% 140%, #000 0%, transparent 55%);
+  }
+}
+
+@keyframes show {
+  to {
+    opacity: 1;
+    grid-area: auto;
   }
 }
 
