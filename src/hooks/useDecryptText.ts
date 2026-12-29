@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react'
 
 function buildMask(length: number, pattern = 'X') {
   const safePattern = pattern.length > 0 ? pattern : 'X'
-  return safePattern.repeat(Math.ceil(length / safePattern.length)).slice(0, length)
+  return safePattern
+    .repeat(Math.ceil(length / safePattern.length))
+    .slice(0, length)
 }
 
 function easeOutExpo(t: number) {
@@ -41,13 +43,9 @@ export function useDecryptText(
   const [isDone, setIsDone] = useState(false)
 
   useEffect(() => {
-
     let frameId = 0
     let startTimeoutId: ReturnType<typeof setTimeout> | undefined = undefined
     let startTime = 0
-
-    setProgress(0)
-    setIsDone(false)
 
     const animate = (time: number) => {
       if (!startTime) startTime = time
