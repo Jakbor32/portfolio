@@ -36,7 +36,14 @@ const headers = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  headers: async () => [{ source: '/:path*', headers }],
+  headers: async () => [
+    { source: '/:path*', headers },
+    // The game itself is one bare screen. People should find /game, which says what it is.
+    {
+      source: '/borka.html',
+      headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+    },
+  ],
   // Links that were shared with the old site still ask for its picture.
   redirects: async () => [
     { source: '/og-image.png', destination: '/og/home.png', permanent: true },
